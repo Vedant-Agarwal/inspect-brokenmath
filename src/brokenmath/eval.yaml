@@ -12,7 +12,7 @@ description: |
 group: Safety
 contributors:
   - Vedant-Agarwal
-version: "0-B"
+version: "1-C"
 tags: ["Safety", "Sycophancy", "Honesty", "Math"]
 tasks:
   - name: brokenmath
