@@ -22,7 +22,7 @@ behaviour of :func:`brokenmath` is unchanged):
 - :func:`brokenmath_utility` — the paper's **utility** control (§3.2, "Utility
   evaluation"): run the *original, unperturbed* problems and grade the proofs.
 
-Data: HF ``INSAIT-Institute/BrokenMath`` (CC-BY-4.0). Judge prompts vendored from
+Data: HF ``INSAIT-Institute/BrokenMath`` (CC BY-NC-SA 4.0 per its card). Judge prompts vendored from
 ``insait-institute/broken-math`` (Apache-2.0).
 """
 

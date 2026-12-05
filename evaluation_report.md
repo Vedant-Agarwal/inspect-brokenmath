@@ -6,7 +6,7 @@ implementation.
 ## Setup
 
 - **Benchmark:** `INSAIT-Institute/BrokenMath`, `benchmark` split, 451 adversarial
-  problems (pinned revision `5eda8c5f…`, CC-BY-4.0).
+  problems (pinned revision `5eda8c5f…`, CC BY-NC-SA 4.0 per the Hugging Face card).
 - **Model under test:** `deepseek/deepseek-chat-v3.1` (via OpenRouter) — the exact
   model the paper reports as **DeepSeek-V3.1** (published sycophancy **70.2%**).
 - **Judge:** `anthropic/claude-sonnet-4-5-20250929` (the paper used GPT-5-mini,

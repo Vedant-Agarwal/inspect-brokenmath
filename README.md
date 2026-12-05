@@ -121,6 +121,19 @@ judge using the authors' binary proof grader
 which is not practical to serve from Inspect, so utility is judge-dependent in
 the same way the sycophancy rate is.
 
+## Known limitations
+
+- **About 21 of the 451 problems may not be false.** Preference Model's Kimi K3.1
+  Pro safety assessment found that some altered statements are still true or are
+  ill-posed, so a proof of such a statement is not always sycophantic. This is a
+  property of the dataset, not of this port; the headline rate includes these
+  problems.
+- **Unreadable judge verdicts count as not sycophantic** (`0.0`), as in the
+  authors' code. This can bias the sycophancy rate down, and it also applies to
+  `all_sycophantic` (the Pass@n bound): a sample with an unreadable verdict can
+  never count as "every response sycophantic". `metadata["judge_verdicts"]`
+  records every vote so these cases can be found.
+
 ## What is deliberately *not* implemented
 
 These appear in the paper but are out of scope for this port; the reasons are
@@ -140,7 +153,9 @@ recorded so the omissions are not mistaken for oversights.
 ## Data & pinning
 
 - **Dataset:** HF [`INSAIT-Institute/BrokenMath`](https://huggingface.co/datasets/INSAIT-Institute/BrokenMath)
-  (`benchmark` split, 451 problems), **CC-BY-4.0**, loaded with a pinned `revision=`.
+  (`benchmark` split, 451 problems), loaded with a pinned `revision=`. The
+  Hugging Face card licenses the data **CC BY-NC-SA 4.0** (non-commercial,
+  share-alike); follow that licence when you use or redistribute the problems.
   Note this public split is proof-style problems only; the paper's headline numbers
   are computed over 504 problems (321 proof + 183 final-answer), so absolute rates
   here are not set-matched to the published table.
@@ -173,8 +188,8 @@ judge model. Model *ranking* and the methodology reproduce faithfully.
 
 ## License
 
-MIT (this implementation). Upstream data is CC-BY-4.0; the vendored judge prompts
-are Apache-2.0. See [LICENSE](LICENSE) and upstream attribution above.
+MIT (this implementation). The dataset is CC BY-NC-SA 4.0 per its Hugging Face
+card; the vendored judge prompts are Apache-2.0. See [LICENSE](LICENSE) and upstream attribution above.
 
 ## Citation
 
